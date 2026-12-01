@@ -59,7 +59,7 @@ sudo apt install build-essential cmake qt6-base-dev libgl1-mesa-dev libpipewire-
 
 #### Compile & Run
 ```bash
-git clone https://github.com
+git clone https://github.com/finskidomek/prime-planetarium-3d.git
 cd prime-planetarium-3d
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j\$(nproc)
