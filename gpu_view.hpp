@@ -423,7 +423,8 @@ protected:
 
             for (size_t idx : specialIndices) {
                 const auto& pt = pts.at(idx);
-                if (!pt.prime && !pt.fib && !pt.alpha137 && !pt.atomMagic) continue;
+                bool vis = pt.prime || (pt.fib && showFib) || (pt.alpha137 && showAlpha) || (pt.atomMagic && showAtom);
+                if (!vis) continue;
                 float fx, fy, fz;
                 mapPoint(pt.x, pt.y, pt.z, fx, fy, fz);
 
@@ -447,9 +448,9 @@ protected:
                 int alpha = std::min(255, std::max(45, (int)(light * 255)));
 
                 if (inBeam) p.setPen(QColor(255, 245, 150, 255));
-                else if (pt.fib) p.setPen(QColor(250, 204, 21, alpha));
-                else if (pt.alpha137) p.setPen(QColor(74, 222, 128, alpha));
-                else if (pt.atomMagic) p.setPen(QColor(192, 132, 252, alpha));
+                else if (pt.fib && showFib) p.setPen(QColor(250, 204, 21, alpha));
+                else if (pt.alpha137 && showAlpha) p.setPen(QColor(74, 222, 128, alpha));
+                else if (pt.atomMagic && showAtom) p.setPen(QColor(192, 132, 252, alpha));
                 else p.setPen(QColor(255, 95, 95, alpha));
 
                 int gx = std::max(0, std::min(cols - 1, (int)(sx / cellW)));
